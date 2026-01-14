@@ -1,0 +1,27 @@
+Wrapper Funtion:
+template <typename T>
+int BST<T>::height() const { 
+    return height(root);
+}
+
+Recursive Function:
+template <typename T>
+int BST<T>::height(BSTNode *t) const {
+    if (t == nullptr)
+        return -1;
+    else {
+        int leftHeight  = height(t->left);
+        int rightHeight = height(t->right);
+        return 1 + std::max(leftHeight, rightHeight);
+    }
+}
+
+Answer:
+The height function runs in Θ(n) time, where n is the number of nodes in the tree.
+
+Reason:
+
+The recursive version visits every node exactly once 
+(each call recurses on t->left and t->right and does only O(1) extra work: two calls plus a std::max and an addition).
+
+So total work is proportional to the number of nodes and Θ(n) in both worst and average cases.
